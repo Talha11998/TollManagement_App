@@ -1,0 +1,110 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* PAGE */
+.page {
+  height: 100vh;
+  background: #f4f4f4;
+}
+
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: black;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  color: white;
+  z-index: 1000;
+  gap: 10px;
+}
+
+/* TITLE */
+.title {
+  font-weight: bold;
+}
+
+/* MENU BUTTON */
+.menuBtn {
+  background: rgb(22, 22, 139);
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.menuBtn:hover {
+  background: black;
+  transform: scale(1.05);
+}
+
+/* LOGOUT BUTTON */
+.logout {
+  margin-left: auto;
+  background: rgb(22, 22, 139);
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.logout:hover {
+  background: black;
+  transform: scale(1.05);
+}
+
+/* SIDE PANEL */
+.sidePanel {
+  position: fixed;
+  top: 40px;
+  left: -250px;
+  width: 250px;
+  height: calc(100% - 40px);
+  background: #222;
+  color: white;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  transition: left 0.3s ease;
+  z-index: 900;
+}
+
+/* OPEN STATE */
+.sidePanel.open {
+  left: 0;
+}
+
+/* SIDE BUTTONS */
+.sidePanel button {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background: #4caf50;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.2s;
+}
+
+.sidePanel button:hover {
+  background: #45a049;
+  transform: translateX(5px);
+}
