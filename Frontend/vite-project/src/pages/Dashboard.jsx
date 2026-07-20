@@ -17,7 +17,7 @@ function Dashboard() {
           TOLL GATE MANAGEMENT SYSTEM - USER DASHBOARD
         </div>
 
-        <button onClick={() => (window.location.href = "/user")}>
+        <button className="btn" onClick={() => (window.location.href = "/user")}>
           Logout
         </button>
       </div>

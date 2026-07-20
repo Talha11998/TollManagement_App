@@ -5,6 +5,20 @@
 }
 
 /* NAVBAR */
+/* .navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: black;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  color: white;
+  gap: 200px;
+  z-index: 1000;
+} */
 .navbar {
   position: fixed;
   top: 0;
@@ -16,10 +30,20 @@
   align-items: center;
   padding: 0 10px;
   color: white;
-  gap: 10px;
   z-index: 1000;
 }
 
+.btn {
+  margin-left: auto;
+  margin-top:19px;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #4809bd;
+  color: white;
+  width: 100px;
+}
 /* TITLE */
 .title {
   font-weight: bold;
@@ -60,3 +84,14 @@
 .sidePanel button:hover {
   background: #45a049;
 }
+
+/* .btn{
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #4809bd;
+  color: white;
+  width:100px;
+  gap: 10px;
+} */

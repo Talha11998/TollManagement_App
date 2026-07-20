@@ -40,12 +40,9 @@ function Transactions() {
         <table>
           <thead>
             <tr>
-              <th>FullName</th>
               <th>Order ID</th>
               <th>Amount</th>
               <th>PaymentStatus</th>
-              <th>PassId</th>
-              <th>Duration</th>
               <th>Date</th>
             </tr>
           </thead>
@@ -60,12 +57,11 @@ function Transactions() {
             {!loading &&
               transactions.map((d, index) => (
                 <tr key={index}>
-                  <td>{d.fullname || ""}</td>
+                  
                   <td>{d.orderId || ""}</td>
                   <td>₹{d.orderAmount || 0}</td>
                   <td>{d.paymentStatus || ""}</td>
-                  <td>{d.passId || "-"}</td>
-                  <td>{d.duration || ""}</td>
+                  <td>{d.createdAt || ""}</td>
                   <td>
                     {d.createdAt
                       ? new Date(d.createdAt).toLocaleDateString()
