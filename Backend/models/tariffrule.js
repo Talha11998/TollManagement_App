@@ -1,7 +1,9 @@
-const {DataTypes} = require('sequelize');
-const sequelize=require('../util/database');
+const { DataTypes } = require("sequelize");
+const sequelize = require("../util/database");
 
-  const TarrifRule = sequelize.define("TarrifRule", {
+const TariffRule = sequelize.define(
+  "TariffRule",
+  {
     vehicle_class: {
       type: DataTypes.STRING,
       allowNull: false,
@@ -27,11 +29,11 @@ const sequelize=require('../util/database');
       type: DataTypes.DECIMAL(10, 2),
       allowNull: false,
     },
-  }, {
+  },
+  {
     tableName: "tariff_rules",
-    timestamps: true,   // createdAt / updatedAt
-  });
+    timestamps: true, // createdAt / updatedAt
+  },
+);
 
-  module.exports = TarrifRule;
-
-
+module.exports = TariffRule;

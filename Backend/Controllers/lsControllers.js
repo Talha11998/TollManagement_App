@@ -22,7 +22,7 @@ const signup=async (req,res)=>{
     const saltrounds = 10;
     const hash = await bcrypt.hash(password, saltrounds);
     await User.create({ fullname,role, email, hash: hash });
-    res.status(201).json({message: 'Successfully Created new User'});
+    res.status(201).json({message: `Successfully Created new ${role}`,role:role});
 }catch (err) {
     console.log(err);
     console.log(err.errors);

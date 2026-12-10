@@ -26,7 +26,7 @@ const VehicleClass = sequelize.define(
   {
     tableName: "vehicle_classes",
     timestamps: false, // no createdAt/updatedAt in your table
-  }
+  },
 );
 
 module.exports = VehicleClass;

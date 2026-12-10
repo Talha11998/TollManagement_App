@@ -7,7 +7,7 @@ import RenewPass from "./pages/RenewPass";
 import Transactions from "./pages/Transactions";
 import Staffhomepage from "./pages/Tollcollect";
 import Adminhomepage from "./pages/AdminDashboard";
-import TariffRules from "./pages/TarriffRules";
+import TariffRules from "./pages/TariffRules";
 import VehicleTracker from "./pages/VehicleTracker";
 import ReportsDashboard from "./pages/ReportsDashboard";
 import ContactUs from "./pages/ContactUs";
