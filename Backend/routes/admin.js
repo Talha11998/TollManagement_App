@@ -3,7 +3,6 @@ const router = express.Router();
 const adminController = require("../Controllers/admin");
 
 router.post("/adminlogin", adminController.adminlogin);
-console.log("Talhahussain");
 router.get("/api/tariff-rules", adminController.tariffrules);
 router.put("/api/tariff-rules/:id", adminController.tariffrulesupdate);
 router.get("/admin/plazas", adminController.plazas);

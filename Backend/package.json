@@ -5,8 +5,8 @@
   "main": "index.js",
   
     "scripts": {
-  "start": "node app.js",
-  "dev": "nodemon app.js"
+  "start": "node servera.js",
+  "dev": "nodemon servera.js"
 },
   "author": "",
   "license": "ISC",
