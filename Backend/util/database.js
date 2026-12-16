@@ -25,7 +25,7 @@ const sequelize = new Sequelize(
     dialectOptions: {
       ssl: {
         ca: fs.readFileSync(
-          path.join(__dirname, "isrgrootx1.pem")
+          path.join(__dirname, "../isrgrootx1.pem")
         )
       }
     },
