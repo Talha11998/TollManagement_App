@@ -3,11 +3,10 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  
-    "scripts": {
-  "start": "node servera.js",
-  "dev": "nodemon servera.js"
-},
+  "scripts": {
+    "start": "node servera.js",
+    "dev": "nodemon servera.js"
+  },
   "author": "",
   "license": "ISC",
   "dependencies": {

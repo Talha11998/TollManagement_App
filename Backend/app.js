@@ -6,7 +6,6 @@ const app = express();
 const bodyParser = require("body-parser");
 const cors = require("cors");
 const path = require("path");
-
 const sequelize = require("./util/database");
 
 const lsRoutes = require("./routes/lsRoutes");
@@ -23,10 +22,23 @@ const Vehicle = require("./models/vehicle");
 const { TollPlaza, Lane, VehicleJourney } = require("./models/tollplaza_lane");
 const TariffRule = require("./models/tariffrule");
 
+const corsOptions = {
+  origin: [
+    "https://toll-management-app-lake.vercel.app",
+    "http://localhost:5173"
+  ],
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+  credentials: true
+};
+
+app.use(cors(corsOptions));
+
+app.use(express.json());
+
 // Middleware
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(bodyParser.json());
-app.use(cors());
 
 app.use(express.static(path.join(__dirname, "public")));
 
