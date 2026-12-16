@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import "./TariffRules.css";
 
-const API_URL = "http://localhost:3000/api/tariff-rules";
+const API_URL = "https://tollmanagementsystem.vercel.app/api/tariff-rules";
 
 const initialForm = {
   vehicle_class: "",

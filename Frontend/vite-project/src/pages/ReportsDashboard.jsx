@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import "./ReportsDashboard.css";
 
-const API = "http://localhost:3000";
+const API = "https://tollmanagementsystem.vercel.app";
 
 function ReportsDashboard() {
   const [plazas, setPlazas] = useState([]);

@@ -21,7 +21,7 @@ function AdminLogin() {
     e.preventDefault();
 
     try {
-      const response = await axios.post("http://localhost:3000/adminlogin", {
+      const response = await axios.post("https://tollmanagementsystem.vercel.app/adminlogin", {
         username: form.username,
         password: form.password,
       });

@@ -44,7 +44,7 @@ function TollCollect() {
     try {
       const token1 = localStorage.getItem("token1");
 
-      const res = await fetch("http://localhost:3000/collecttoll", {
+      const res = await fetch("https://tollmanagementsystem.vercel.app/collecttoll", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

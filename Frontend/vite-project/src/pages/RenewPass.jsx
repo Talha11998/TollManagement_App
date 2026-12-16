@@ -49,7 +49,7 @@ function RenewPass() {
         amount: form.payment,
       };
 
-      const response = await fetch("http://localhost:3000/renewal", {
+      const response = await fetch("https://tollmanagementsystem.vercel.app/renewal", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

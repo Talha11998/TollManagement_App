@@ -266,7 +266,7 @@ function AuthPage() {
 
     try {
       const res = await axios.post(
-        "http://localhost:3000/loggingin",
+        "https://tollmanagementsystem.vercel.app/loggingin",
         loginData
       );
 
@@ -302,7 +302,7 @@ function AuthPage() {
 
     try {
       const res = await axios.post(
-        "http://localhost:3000/signingup",
+        "https://tollmanagementsystem.vercel.app/signingup",
         signupData
       );
 

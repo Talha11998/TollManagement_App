@@ -21,13 +21,10 @@ function StaffLogin() {
     e.preventDefault();
 
     try {
-      const response = await axios.post(
-        "http://localhost:3000/stafflogin",
-        {
-          username: form.username,
-          password: form.password,
-        }
-      );
+      const response = await axios.post("https://tollmanagementsystem.vercel.app/stafflogin", {
+        username: form.username,
+        password: form.password,
+      });
 
       alert(response.data.message);
 
@@ -36,9 +33,7 @@ function StaffLogin() {
       navigate("/staffhomepage");
     } catch (err) {
       console.log(err);
-      setError(
-        err.response?.data?.message || "Login failed"
-      );
+      setError(err.response?.data?.message || "Login failed");
     }
   };
 

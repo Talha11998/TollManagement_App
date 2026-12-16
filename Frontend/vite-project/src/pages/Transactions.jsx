@@ -13,7 +13,7 @@ function Transactions() {
       const token = localStorage.getItem("token");
 
       const result = await axios.get(
-        "http://localhost:3000/transaction",
+        "https://tollmanagementsystem.vercel.app/transaction",
         {
           headers: {
             Authorization: token,
