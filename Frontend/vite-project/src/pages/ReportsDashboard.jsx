@@ -102,7 +102,7 @@ function ReportsDashboard() {
 
   // EXPORT REPORT
   const downloadFile = (type) => {
-    window.open(`${API}/export/${type}`, "_blank");
+    window.open(`${API}/api/export/${type}`, "_blank");
   };
 
   return (
