@@ -1,4 +1,4 @@
-// const mysql = require('mysql2');
+
 // const Sequelize = require('sequelize');
 // console.log(process.env.DB_USER);
 // console.log(process.env.DB_PASSWORD);
@@ -13,6 +13,7 @@
 const Sequelize = require("sequelize");
 const fs = require("fs");
 const path = require("path");
+const mysql = require('mysql2');
 
 const sequelize = new Sequelize(
   process.env.DB_NAME,
