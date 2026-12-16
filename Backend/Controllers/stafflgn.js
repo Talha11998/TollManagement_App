@@ -50,6 +50,11 @@ if(isstringinvalid(username) || isstringinvalid(password)){
 const collecttoll=async(req,res)=>{
 const {plaza,vehicleClass,plate,driverName,paymentMethod,amount,notes}=req.body;
 const vehicle=await Vehicle.findOne({where:{plate:plate}});
+if (!vehicle) {
+  return res.status(404).json({
+    message: "Vehicle not found"
+  });
+}
  const owner_id=vehicle.owner_id;
  const orderId = "ORDER-" + Date.now();
   const orderAmount = amount;

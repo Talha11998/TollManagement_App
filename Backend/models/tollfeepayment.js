@@ -6,7 +6,7 @@ const Tollfeepayment = sequelize.define(
   {
     plaza: {
       type: DataTypes.STRING,
-      allownull: false,
+      allowNull: false,
     },
     vehicleClass: {
       type: DataTypes.STRING,
