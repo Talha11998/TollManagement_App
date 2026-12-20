@@ -1,99 +1,188 @@
- /* .page {
-  padding: 20px;
-  font-family: Arial, sans-serif;
+
+.page {
+  min-height: 100vh;
+  padding: 40px;
+  background: #f3f5f9;
+  font-family: "Inter", "Segoe UI", sans-serif;
 }
 
+.transaction-card {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.07);
+  border: 1px solid #e8edf4;
+}
 
-.btn {
-  background: rgb(247, 152, 28);
-  border: 1px solid black;
-  padding: 10px 16px;
-  border-radius: 6px;
-  color: #020d18;
-  cursor: pointer;
-  font-weight: 600;
-  box-shadow: 0 6px 18px rgba(2,6,23,0.3);
-  margin-bottom: 20px;
-} */
+.transaction-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  gap: 15px;
+}
 
-/* .btn:hover {
-  transform: scale(1.02);
+.transaction-header h2 {
+  font-size: 23px;
+  font-weight: 700;
+  color: #172554;
+  margin: 0 0 7px;
+  letter-spacing: -0.5px;
+}
+
+.transaction-header p {
+  margin: 0;
+  font-size: 13px;
+  color: #8792a5;
+}
+
+.transaction-count {
+  background: #eef2ff;
+  color: #3449a5;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .table-container {
+  width: 100%;
   overflow-x: auto;
+  border: 1px solid #e9edf3;
+  border-radius: 12px;
 }
 
-table {
+.transaction-table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 800px;
-}
-
-thead th {
-  position: sticky;
-  top: 0;
-  background: blue;
-  color: white;
-  padding: 12px;
+  min-width: 650px;
   text-align: left;
-  font-size: 13px;
 }
 
-tbody td {
-  padding: 12px;
-  font-size: 14px;
-  color: blue;
-  border-bottom: 1px solid #ddd;
+.transaction-table thead {
+  background: #172554;
 }
 
-tbody tr:nth-child(odd) {
-  background: #f9f9f9;
-}
-
-tbody tr:hover {
-  background: #eaeaea;
-  transform: scale(1.01);
-  transition: 0.2s;
-} 
-  */
-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 800px;
-  table-layout: fixed;
-}
-
-thead th,
-tbody td {
-  padding: 12px;
-  text-align: left;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.transaction-table th {
+  padding: 17px 20px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
   white-space: nowrap;
 }
 
-th:nth-child(1),
-td:nth-child(1) {
-  width: 10%;
+.transaction-table td {
+  padding: 19px 20px;
+  font-size: 13px;
+  color: #475569;
+  border-bottom: 1px solid #edf0f5;
 }
 
-th:nth-child(2),
-td:nth-child(2) {
-  width: 20%;
+.transaction-table tbody tr {
+  transition: background 0.2s ease;
 }
 
-th:nth-child(3),
-td:nth-child(3) {
-  width: 25%;
+.transaction-table tbody tr:hover {
+  background: #f7f9ff;
 }
 
-th:nth-child(4),
-td:nth-child(4) {
-  width: 20%;
+.transaction-table tbody tr:last-child td {
+  border-bottom: none;
 }
 
-th:nth-child(5),
-td:nth-child(5) {
-  width: 25%;
+.order-id {
+  font-weight: 600;
+  color: #334155 !important;
+  letter-spacing: 0.2px;
+}
+
+.amount {
+  font-weight: 700;
+  color: #172554 !important;
+  font-size: 14px !important;
+}
+
+.date {
+  color: #64748b !important;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Payment Status */
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.status-dot {
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-badge.success,
+.status-badge.paid,
+.status-badge.completed {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.status-badge.pending {
+  color: #b45309;
+  background: #fef3c7;
+}
+
+.status-badge.failed {
+  color: #dc2626;
+  background: #fee2e2;
+}
+
+.status-badge.cancelled {
+  color: #64748b;
+  background: #f1f5f9;
+}
+
+.status-badge.unknown {
+  color: #475569;
+  background: #e2e8f0;
+}
+
+.table-message {
+  text-align: center;
+  padding: 45px !important;
+  color: #94a3b8 !important;
+  font-size: 14px !important;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .page {
+    padding: 15px;
+  }
+
+  .transaction-card {
+    padding: 18px;
+  }
+
+  .transaction-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .transaction-header h2 {
+    font-size: 20px;
+  }
 }

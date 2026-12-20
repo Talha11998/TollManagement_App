@@ -29,28 +29,27 @@ function AuthPage() {
 
     try {
       const res = await axios.post(
-        "https://tollmanagementsystem.vercel.app/loggingin",
-        loginData
+        "https://tollmanagementsystem.vercel.app/login",
+        loginData,
       );
 
       localStorage.setItem("token", res.data.token);
 
       // Use the role returned by your backend, if available.
-      const role = res.data.role;
-
+      const role = res.data.user_role;
+      console.log("role", res.data.user_role, res);
       if (role === "user") {
         navigate("/dashboard");
       } else if (role === "staff") {
         navigate("/staffhomepage");
-      } else if (role === "admin") {
-        navigate("/adminhomepage");
       } else {
-        navigate("/dashboard");
+        navigate("/adminhomepage");
       }
     } catch (err) {
       console.error(err);
       setError(
-        err.response?.data?.message || "Login failed. Please check your credentials."
+        err.response?.data?.message ||
+          "Login failed. Please check your credentials.",
       );
     } finally {
       setLoading(false);
@@ -65,8 +64,8 @@ function AuthPage() {
 
     try {
       const res = await axios.post(
-        "https://tollmanagementsystem.vercel.app/signingup",
-        signupData
+        "https://tollmanagementsystem.vercel.app/signup",
+        signupData,
       );
 
       // Store token only if signup API returns one.
@@ -86,7 +85,7 @@ function AuthPage() {
     } catch (err) {
       console.error(err);
       setError(
-        err.response?.data?.message || "Registration failed. Please try again."
+        err.response?.data?.message || "Registration failed. Please try again.",
       );
     } finally {
       setLoading(false);
@@ -100,39 +99,31 @@ function AuthPage() {
 
   return (
     <div className="auth-page">
-
       {/* NAVBAR */}
       <header className="auth-navbar">
         <div className="auth-brand">
           <div className="auth-brand-logo">TG</div>
 
           <div>
-            <h2>TOLL<span>FLOW</span></h2>
+            <h2>
+              TOLL<span>FLOW</span>
+            </h2>
             <p>MANAGEMENT SYSTEM</p>
           </div>
         </div>
 
         <nav className="auth-nav-links">
-          <button onClick={() => navigate("/")}>HOME</button>
           <button onClick={() => navigate("/user")}>USER</button>
-          <button onClick={() => navigate("/staff")}>STAFF</button>
-          <button onClick={() => navigate("/admin")}>ADMIN</button>
-          <button onClick={() => navigate("/contactus")}>
-            CONTACT US
-          </button>
+          <button onClick={() => navigate("/contactus")}>CONTACT US</button>
         </nav>
       </header>
 
       {/* MAIN CONTENT */}
       <main className="auth-main">
-
         {/* LEFT PANEL */}
         <section className="auth-intro">
           <div className="intro-content">
-
-            <span className="intro-label">
-              SMART TOLL MANAGEMENT
-            </span>
+            <span className="intro-label">SMART TOLL MANAGEMENT</span>
 
             <h1>
               Smarter Roads.
@@ -166,7 +157,6 @@ function AuthPage() {
               <div className="intro-line"></div>
               <span>CONNECTING ROADS, SIMPLIFYING TRAVEL</span>
             </div>
-
           </div>
 
           <div className="intro-decoration">
@@ -178,9 +168,7 @@ function AuthPage() {
 
         {/* RIGHT AUTH PANEL */}
         <section className="auth-form-section">
-
           <div className="auth-card">
-
             <div className="auth-card-heading">
               <span className="auth-welcome">WELCOME TO TOLLFLOW</span>
 
@@ -216,16 +204,11 @@ function AuthPage() {
               </button>
             </div>
 
-            {error && (
-              <div className="auth-error">
-                {error}
-              </div>
-            )}
+            {error && <div className="auth-error">{error}</div>}
 
             {/* LOGIN FORM */}
             {activeTab === "login" && (
               <form className="auth-form" onSubmit={login}>
-
                 <div className="auth-field">
                   <label>Email Address</label>
                   <div className="auth-input-wrap">
@@ -275,10 +258,7 @@ function AuthPage() {
 
                 <p className="auth-switch-text">
                   Don't have an account?
-                  <button
-                    type="button"
-                    onClick={() => switchTab("signup")}
-                  >
+                  <button type="button" onClick={() => switchTab("signup")}>
                     Create Account
                   </button>
                 </p>
@@ -288,7 +268,6 @@ function AuthPage() {
             {/* SIGNUP FORM */}
             {activeTab === "signup" && (
               <form className="auth-form" onSubmit={signup}>
-
                 <div className="auth-field">
                   <label>Full Name</label>
                   <div className="auth-input-wrap">
@@ -377,10 +356,7 @@ function AuthPage() {
 
                 <p className="auth-switch-text">
                   Already have an account?
-                  <button
-                    type="button"
-                    onClick={() => switchTab("login")}
-                  >
+                  <button type="button" onClick={() => switchTab("login")}>
                     Sign In
                   </button>
                 </p>
@@ -391,7 +367,6 @@ function AuthPage() {
               <span>🔐</span>
               Secure access to your toll management portal
             </div>
-
           </div>
         </section>
       </main>
@@ -401,7 +376,6 @@ function AuthPage() {
         <span>© 2026 TOLLFLOW MANAGEMENT SYSTEM</span>
         <span>SMART INFRASTRUCTURE • SMARTER MOBILITY</span>
       </footer>
-
     </div>
   );
 }

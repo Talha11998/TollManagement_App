@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from "react";
 import "./ReportsDashboard.css";
 
@@ -41,9 +40,7 @@ function ReportsDashboard() {
         const revenueData = await revenueRes.json();
 
         setPlazas(Array.isArray(plazaData) ? plazaData : []);
-        setTransactions(
-          Array.isArray(transactionData) ? transactionData : []
-        );
+        setTransactions(Array.isArray(transactionData) ? transactionData : []);
         setRevenue(Number(revenueData.revenue) || 0);
       } catch (err) {
         console.error(err);
@@ -88,15 +85,9 @@ function ReportsDashboard() {
     if (!query) return transactions;
 
     return transactions.filter((t) =>
-      [
-        t.plaza,
-        t.vehicleClass,
-        t.driverName,
-        t.paymentMethod,
-        t.amount,
-      ]
+      [t.plaza, t.vehicleClass, t.driverName, t.paymentMethod, t.amount]
         .filter(Boolean)
-        .some((value) => String(value).toLowerCase().includes(query))
+        .some((value) => String(value).toLowerCase().includes(query)),
     );
   }, [transactions, search]);
 
@@ -116,9 +107,7 @@ function ReportsDashboard() {
 
           <h1>Reports & Analytics</h1>
 
-          <p>
-            Monitor toll collections, transactions and plaza performance.
-          </p>
+          <p>Monitor toll collections, transactions and plaza performance.</p>
         </div>
 
         <div className="report-date">
@@ -154,9 +143,7 @@ function ReportsDashboard() {
 
           <h2>{formatCurrency(revenue)}</h2>
 
-          <p>
-            Total toll collection recorded for today.
-          </p>
+          <p>Total toll collection recorded for today.</p>
         </div>
 
         <div className="revenue-decoration">
@@ -183,9 +170,7 @@ function ReportsDashboard() {
 
           <h3>{plazas.length}</h3>
           <p>Total Toll Plazas</p>
-          <div className="stat-bottom">
-            Registered toll locations
-          </div>
+          <div className="stat-bottom">Registered toll locations</div>
         </div>
 
         <div className="report-stat-card">
@@ -196,9 +181,7 @@ function ReportsDashboard() {
 
           <h3>{transactions.length.toLocaleString("en-IN")}</h3>
           <p>Total Transactions</p>
-          <div className="stat-bottom">
-            Recorded transactions
-          </div>
+          <div className="stat-bottom">Recorded transactions</div>
         </div>
 
         <div className="report-stat-card">
@@ -209,9 +192,7 @@ function ReportsDashboard() {
 
           <h3>{formatCurrency(revenue)}</h3>
           <p>Today's Collection</p>
-          <div className="stat-bottom">
-            Revenue generated today
-          </div>
+          <div className="stat-bottom">Revenue generated today</div>
         </div>
       </section>
 
@@ -224,9 +205,7 @@ function ReportsDashboard() {
             <p>Overview of registered toll collection locations.</p>
           </div>
 
-          <span className="count-badge">
-            {plazas.length} Locations
-          </span>
+          <span className="count-badge">{plazas.length} Locations</span>
         </div>
 
         <div className="report-table-wrapper">
@@ -371,13 +350,9 @@ function ReportsDashboard() {
                       </span>
                     </td>
 
-                    <td className="amount-cell">
-                      {formatCurrency(t.amount)}
-                    </td>
+                    <td className="amount-cell">{formatCurrency(t.amount)}</td>
 
-                    <td className="date-cell">
-                      {formatDate(t.createdAt)}
-                    </td>
+                    <td className="date-cell">{formatDate(t.createdAt)}</td>
                   </tr>
                 ))
               )}

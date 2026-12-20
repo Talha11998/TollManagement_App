@@ -1,0 +1,456 @@
+
+* {
+  box-sizing: border-box;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logout-btn {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 11px 22px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background: #b91c1c;
+}
+.toll-page {
+  min-height: 100vh;
+  padding: 35px;
+  background: linear-gradient(135deg, #10172b, #172b4d 55%, #202d55);
+  color: #f8fafc;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+.toll-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.toll-eyebrow {
+  color: #60a5fa;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.toll-header h1 {
+  color: #ffffff;
+  font-size: 30px;
+  margin: 9px 0;
+  font-weight: 800;
+}
+
+.toll-header p {
+  color: #a8b8d2;
+  font-size: 13px;
+}
+
+.secure-label {
+  background: rgba(34, 197, 94, .14);
+  border: 1px solid rgba(34, 197, 94, .3);
+  color: #4ade80;
+  padding: 12px 18px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.toll-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: 25px;
+  max-width: 1450px;
+  margin: auto;
+}
+
+.toll-form-card {
+  background: linear-gradient(145deg, #ffffff, #f0f5ff);
+  color: #172033;
+  padding: 30px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.4);
+  box-shadow: 0 20px 50px rgba(0,0,0,.25);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #dce5f3;
+}
+
+.heading-icon,
+.receipt-symbol {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  color: white;
+  font-size: 24px;
+  font-weight: 800;
+  box-shadow: 0 7px 18px rgba(79,70,229,.25);
+}
+
+.section-heading h2 {
+  margin: 0 0 5px;
+  font-size: 20px;
+  color: #172554;
+}
+
+.section-heading p {
+  color: #64748b;
+  font-size: 12px;
+  margin: 0;
+}
+
+.form-section {
+  padding: 25px 0;
+  border-bottom: 1px solid #dce5f3;
+}
+
+.form-section h3 {
+  font-size: 14px;
+  margin: 0 0 18px;
+  color: #1e3a8a;
+  font-weight: 800;
+}
+
+.form-section h3 span {
+  display: inline-grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  background: linear-gradient(135deg, #dbeafe, #ede9fe);
+  color: #4f46e5;
+  border-radius: 8px;
+  margin-right: 9px;
+}
+
+.toll-form-card label {
+  display: block;
+  margin: 15px 0 8px;
+  font-size: 12px;
+  font-weight: 750;
+  color: #334155;
+}
+
+.toll-form-card label b {
+  color: #ef4444;
+}
+
+.toll-form-card input,
+.toll-form-card select,
+.toll-form-card textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  outline: none;
+  color: #1e293b;
+  background: #ffffff;
+  font-size: 13px;
+  font-family: inherit;
+  transition: .25s;
+}
+
+.toll-form-card input:focus,
+.toll-form-card select:focus,
+.toll-form-card textarea:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 4px rgba(99,102,241,.13);
+}
+
+.toll-form-card input::placeholder,
+.toll-form-card textarea::placeholder {
+  color: #94a3b8;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.vehicle-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.vehicle-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 16px 5px;
+  border: 1px solid #dbe4f0;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #fff, #eff6ff);
+  color: #475569;
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.vehicle-option span {
+  font-size: 27px;
+}
+
+.vehicle-option:hover {
+  transform: translateY(-3px);
+  border-color: #818cf8;
+  background: #eef2ff;
+}
+
+.vehicle-option.selected {
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 8px 20px rgba(79,70,229,.25);
+  transform: translateY(-2px);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 25px;
+}
+
+.form-actions button {
+  border: none;
+  border-radius: 9px;
+  padding: 14px 22px;
+  font-weight: 750;
+  font-size: 12px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.reset-btn {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.reset-btn:hover {
+  background: #cbd5e1;
+}
+
+.collect-btn {
+  background: linear-gradient(110deg, #2563eb, #7c3aed);
+  color: #ffffff;
+  box-shadow: 0 7px 18px rgba(79,70,229,.3);
+}
+
+.collect-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(79,70,229,.4);
+}
+
+.collect-btn:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+
+/* RECEIPT */
+
+.receipt-card {
+  padding: 25px;
+  position: sticky;
+  top: 20px;
+  border-radius: 18px;
+  color: white;
+  background: linear-gradient(155deg, #1e40af, #312e81 55%, #581c87);
+  border: 1px solid rgba(255,255,255,.15);
+  box-shadow: 0 20px 45px rgba(0,0,0,.3);
+  overflow: hidden;
+}
+
+.receipt-top {
+  text-align: center;
+  border-bottom: 1px dashed rgba(255,255,255,.3);
+  padding-bottom: 22px;
+}
+
+.receipt-symbol {
+  margin: 0 auto 12px;
+  background: rgba(255,255,255,.18);
+  border: 1px solid rgba(255,255,255,.2);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.receipt-top > span {
+  display: block;
+  color: #bfdbfe;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.receipt-top h2 {
+  font-size: 20px;
+  margin: 10px 0 5px;
+  color: #fff;
+}
+
+.receipt-top p {
+  font-size: 11px;
+  color: #c7d2fe;
+  margin: 0;
+}
+
+.receipt-vehicle {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 12px;
+  padding: 15px;
+  margin: 20px 0;
+}
+
+.receipt-vehicle > span {
+  font-size: 30px;
+}
+
+.receipt-vehicle small {
+  font-size: 9px;
+  color: #c4b5fd;
+  letter-spacing: 1px;
+  font-weight: 800;
+}
+
+.receipt-vehicle h3 {
+  font-size: 16px;
+  color: white;
+  margin: 5px 0 0;
+  letter-spacing: 1px;
+}
+
+.receipt-details {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-bottom: 22px;
+  border-bottom: 1px dashed rgba(255,255,255,.3);
+}
+
+.receipt-details div {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 11px;
+}
+
+.receipt-details span {
+  color: #c7d2fe;
+}
+
+.receipt-details strong {
+  color: #ffffff;
+  text-align: right;
+  font-size: 11px;
+  max-width: 58%;
+  overflow-wrap: anywhere;
+}
+
+.receipt-total {
+  padding: 23px 0;
+  text-align: center;
+}
+
+.receipt-total span {
+  font-size: 11px;
+  color: #c4b5fd;
+  font-weight: 600;
+}
+
+.receipt-total h1 {
+  font-size: 34px;
+  color: #86efac;
+  margin: 9px 0 0;
+  font-weight: 850;
+}
+
+.receipt-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px;
+  background: rgba(34,197,94,.15);
+  border: 1px solid rgba(134,239,172,.2);
+  border-radius: 9px;
+}
+
+.receipt-footer span {
+  color: #86efac;
+  font-weight: 900;
+}
+
+.receipt-footer p {
+  font-size: 10px;
+  color: #dcfce7;
+  margin: 0;
+}
+
+@media (max-width: 950px) {
+  .toll-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .receipt-card {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .toll-page {
+    padding: 17px;
+  }
+
+  .toll-header {
+    align-items: flex-start;
+    gap: 12px;
+    flex-direction: column;
+  }
+
+  .toll-form-card {
+    padding: 18px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .vehicle-options {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
+}

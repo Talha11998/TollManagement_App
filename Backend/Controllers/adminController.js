@@ -12,53 +12,6 @@ const ExcelJS = require("exceljs"); // For Excel
 const PDFDocument = require("pdfkit"); // For PDF
 const fs = require("fs");
 
-function isstringinvalid(string) {
-  if (string == undefined || string.length === 0) {
-    return true;
-  } else {
-    return false;
-  }
-}
-
-exports.adminlogin = async (req, res) => {
-  try {
-    console.log(req.body, "req.body");
-    const { username, password } = req.body;
-    console.log(username, "username", password, "password");
-    if (isstringinvalid(username) || isstringinvalid(password)) {
-      return res
-        .status(400)
-        .json({ message: "EMail id or password is missing ", success: false });
-    }
-    const user = await User.findOne({ where: { email: username } });
-    if (user) {
-      bcrypt.compare(password, user.hash, (err, result) => {
-        if (err) {
-          throw new Error("Something went wrong");
-        }
-        if (result === true) {
-          return res
-            .status(200)
-            .json({ success: true, message: "User logged in successfully" });
-        } else {
-          return res
-            .status(400)
-            .json({ success: false, message: "Password is incorrect" });
-        }
-      });
-    } else {
-      return res
-        .status(404)
-        .json({ success: false, message: "User Doesnot exist" });
-    }
-  } catch (err) {
-    res.status(500).json({
-      message: err.message || "Internal Server Error",
-      success: false,
-    });
-  }
-};
-
 exports.tariffrules = async (req, res) => {
   try {
     const rules = await TariffRule.findAll({ order: [["id", "ASC"]] });

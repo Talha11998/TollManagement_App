@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const adminController = require("../Controllers/admin");
+const adminController = require("../Controllers/adminController");
 
 router.post("/adminlogin", adminController.adminlogin);
 router.get("/api/tariff-rules", adminController.tariffrules);

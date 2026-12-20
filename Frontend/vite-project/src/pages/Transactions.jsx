@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import axios from "axios";
 import "./Transactions.css";
 
@@ -18,9 +18,9 @@ function Transactions() {
           headers: {
             Authorization: token,
           },
-        }
+        },
       );
-    console.log(result.data);
+      console.log(result.data);
       setTransactions(result.data);
     } catch (err) {
       console.log(err);
@@ -29,48 +29,85 @@ function Transactions() {
     }
   };
 
+  useEffect(() => {
+    fetchTransactions();
+  }, []);
   return (
     <div className="page">
-      
-      <button className="btn" onClick={fetchTransactions}>
-        Click here to view all your transactions
-      </button>
+      <div className="transaction-card">
+        <div className="transaction-header">
+          <div>
+            <h2>Payment Transactions</h2>
+            <p>View and manage your payment history</p>
+          </div>
 
-      <div className="table-container">
-        <table>
-          <thead>
-            <tr>
-              <th>Order ID</th>
-              <th>Amount</th>
-              <th>PaymentStatus</th>
-              <th>Date</th>
-            </tr>
-          </thead>
+          <div className="transaction-count">
+            {transactions.length} Transactions
+          </div>
+        </div>
 
-          <tbody>
-            {loading && (
+        <div className="table-container">
+          <table className="transaction-table">
+            <thead>
               <tr>
-                <td colSpan="7">Loading...</td>
+                <th>Order ID</th>
+                <th>Amount</th>
+                <th>Payment Status</th>
+                <th>Date</th>
               </tr>
-            )}
+            </thead>
 
-            {!loading &&
-              transactions.map((d, index) => (
-                <tr key={index}>
-                  
-                  <td>{d.orderId || ""}</td>
-                  <td>₹{d.orderAmount || 0}</td>
-                  <td>{d.paymentStatus || ""}</td>
-                  <td>{d.createdAt || ""}</td>
-                  <td>
-                    {d.createdAt
-                      ? new Date(d.createdAt).toLocaleDateString()
-                      : ""}
+            <tbody>
+              {loading && (
+                <tr>
+                  <td colSpan="4" className="table-message">
+                    Loading transactions...
                   </td>
                 </tr>
-              ))}
-          </tbody>
-        </table>
+              )}
+
+              {!loading && transactions.length === 0 && (
+                <tr>
+                  <td colSpan="4" className="table-message">
+                    No transactions found.
+                  </td>
+                </tr>
+              )}
+
+              {!loading &&
+                transactions.map((d, index) => (
+                  <tr key={d.orderId || index}>
+                    <td className="order-id">{d.orderId || "-"}</td>
+
+                    <td className="amount">
+                      ₹{Number(d.orderAmount || 0).toLocaleString("en-IN")}
+                    </td>
+
+                    <td>
+                      <span
+                        className={`status-badge ${
+                          d.paymentStatus?.toLowerCase() || "unknown"
+                        }`}
+                      >
+                        <span className="status-dot"></span>
+                        {d.paymentStatus || "Unknown"}
+                      </span>
+                    </td>
+
+                    <td className="date">
+                      {d.createdAt
+                        ? new Date(d.createdAt).toLocaleDateString("en-IN", {
+                            day: "2-digit",
+                            month: "short",
+                            year: "numeric",
+                          })
+                        : "-"}
+                    </td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );

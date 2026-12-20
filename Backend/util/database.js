@@ -1,25 +1,12 @@
-
-// const Sequelize = require('sequelize');
-// console.log(process.env.DB_USER);
-// console.log(process.env.DB_PASSWORD);
-// const sequelize = new Sequelize(process.env.DB_NAME,process.env.DB_USER,process.env.DB_PASSWORD, {
-//   host: "localhost",
-//   dialect:"mysql"
-// });
-
-// module.exports=sequelize;
-
-
 const Sequelize = require("sequelize");
 const fs = require("fs");
 const path = require("path");
 const mysql = require('mysql2');
-console.log("DB CONFIG CHECK:", {
-  host: process.env.DB_HOST,
-  database: process.env.DB_NAME,
-  user: process.env.DB_USER,
-  port: process.env.DB_PORT
+
+require("dotenv").config({
+    path: path.resolve(__dirname, "../.env")
 });
+
 const sequelize = new Sequelize(
   process.env.DB_NAME,
   process.env.DB_USER,

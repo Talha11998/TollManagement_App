@@ -1,6 +1,4 @@
-
 require("dotenv").config();
-
 const express = require("express");
 const app = express();
 const bodyParser = require("body-parser");
@@ -9,11 +7,11 @@ const path = require("path");
 
 const sequelize = require("./util/database");
 
-const lsRoutes = require("./routes/lsRoutes");
-const renewalRoute = require("./routes/renewalRoute");
+const authRoutes = require("./routes/authRoutes");
+const renewalRoute = require("./routes/userRoutes");
 const transactionRoute = require("./routes/transactionRoute");
-const stafflgnRoute = require("./routes/stafflgnRoute");
-const adminRoutes = require("./routes/admin");
+const stafflgnRoute = require("./routes/staffRoutes");
+const adminRoutes = require("./routes/adminRoutes");
 
 // CORS - must be first
 const corsOptions = {
@@ -52,7 +50,7 @@ app.use(async (req, res, next) => {
 
 // Routes
 app.use(renewalRoute);
-app.use(lsRoutes);
+app.use(authRoutes);
 app.use(transactionRoute);
 app.use(stafflgnRoute);
 app.use(adminRoutes);

@@ -36,9 +36,7 @@ function TariffRules() {
       setRules(Array.isArray(res.data) ? res.data : []);
     } catch (err) {
       console.error(err);
-      setError(
-        err.response?.data?.message || "Unable to load tariff rules."
-      );
+      setError(err.response?.data?.message || "Unable to load tariff rules.");
     } finally {
       setLoading(false);
     }
@@ -112,9 +110,7 @@ function TariffRules() {
       await loadTariffRules();
     } catch (err) {
       console.error(err);
-      alert(
-        err.response?.data?.message || "Unable to update tariff rule."
-      );
+      alert(err.response?.data?.message || "Unable to update tariff rule.");
     } finally {
       setSaving(false);
     }
@@ -123,7 +119,7 @@ function TariffRules() {
   // Unique vehicle classes
   const vehicleClasses = useMemo(
     () => [...new Set(rules.map((r) => r.vehicle_class).filter(Boolean))],
-    [rules]
+    [rules],
   );
 
   // Filter rules
@@ -133,12 +129,10 @@ function TariffRules() {
         rule.vehicle_class?.toLowerCase().includes(search.toLowerCase()) ||
         String(rule.plaza_id).includes(search);
 
-      const dayMatch =
-        dayFilter === "All" || rule.day_type === dayFilter;
+      const dayMatch = dayFilter === "All" || rule.day_type === dayFilter;
 
       const vehicleMatch =
-        vehicleFilter === "All" ||
-        rule.vehicle_class === vehicleFilter;
+        vehicleFilter === "All" || rule.vehicle_class === vehicleFilter;
 
       return searchMatch && dayMatch && vehicleMatch;
     });
@@ -189,7 +183,6 @@ function TariffRules() {
 
   return (
     <div className="tariff-page">
-
       {/* HEADER */}
       <div className="tariff-header">
         <div>
@@ -224,9 +217,7 @@ function TariffRules() {
       <div className="tariff-stats">
         {stats.map((stat) => (
           <div className="stat-card" key={stat.label}>
-            <div className={`stat-icon ${stat.color}`}>
-              {stat.icon}
-            </div>
+            <div className={`stat-icon ${stat.color}`}>{stat.icon}</div>
 
             <div className="stat-content">
               <span>{stat.label}</span>
@@ -239,23 +230,17 @@ function TariffRules() {
 
       {/* MAIN CONTENT */}
       <div className="tariff-panel">
-
         <div className="panel-heading">
           <div>
             <h2>Tariff Rules</h2>
-            <p>
-              View and manage your configured pricing structure.
-            </p>
+            <p>View and manage your configured pricing structure.</p>
           </div>
 
-          <div className="rule-count">
-            {filteredRules.length} Rules Found
-          </div>
+          <div className="rule-count">{filteredRules.length} Rules Found</div>
         </div>
 
         {/* FILTERS */}
         <div className="tariff-filters">
-
           <div className="search-box">
             <span>⌕</span>
             <input
@@ -332,8 +317,10 @@ function TariffRules() {
                   const isEditing = editingId === rule.id;
 
                   return (
-                    <tr key={rule.id} className={isEditing ? "editing-row" : ""}>
-
+                    <tr
+                      key={rule.id}
+                      className={isEditing ? "editing-row" : ""}
+                    >
                       <td>
                         {isEditing ? (
                           <input
@@ -361,9 +348,7 @@ function TariffRules() {
                             onChange={handleChange}
                           />
                         ) : (
-                          <span className="plaza-id">
-                            #{rule.plaza_id}
-                          </span>
+                          <span className="plaza-id">#{rule.plaza_id}</span>
                         )}
                       </td>
 
@@ -412,7 +397,9 @@ function TariffRules() {
                             <option value="Any">Any</option>
                           </select>
                         ) : (
-                          <span className={`day-badge ${getDayClass(rule.day_type)}`}>
+                          <span
+                            className={`day-badge ${getDayClass(rule.day_type)}`}
+                          >
                             <span className="badge-dot"></span>
                             {rule.day_type}
                           </span>
@@ -492,13 +479,12 @@ function TariffRules() {
         <div>
           <strong>Tariff Configuration Information</strong>
           <p>
-            Changes to tariff rules affect the pricing configuration used
-            by your toll management system. Verify the vehicle class,
-            plaza, time window and base rate before saving.
+            Changes to tariff rules affect the pricing configuration used by
+            your toll management system. Verify the vehicle class, plaza, time
+            window and base rate before saving.
           </p>
         </div>
       </div>
-
     </div>
   );
 }
