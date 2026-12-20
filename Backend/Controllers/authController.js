@@ -42,46 +42,71 @@ const generateAccessToken = (id, name, email) => {
   return jwt.sign({ userId: id, name: name, email: email }, "secretkey");
 };
 
+
+
 exports.login = async (req, res) => {
   try {
     const { email, password } = req.body;
-    if (isstringinvalid(email) || isstringinvalid(password)) {
-      return res
-        .status(400)
-        .json({ message: "EMail id or password is missing ", success: false });
-    }
-    const user = await User.findOne({ where: { email } });
-    if (user) {
-      bcrypt.compare(password, user.dataValues.hash, (err, result) => {
-        if (err) {
-          throw new Error("Something went wrong");
-        }
-        if (result === true) {
-          const user_role = user.dataValues.role;
-          return res
-            .status(200)
-            .json({
-              success: true,
-              message: "User logged in successfully",
-              token: generateAccessToken(
-                user.dataValues.id,
-                user.dataValues.fullname,
-                user.dataValues.email,
-              ),
-              user_role: user_role,
-            });
-        } else {
-          return res
-            .status(400)
-            .json({ success: false, message: "Password is incorrect" });
-        }
+
+    // Validate input
+    if (
+      !email ||
+      !password ||
+      typeof email !== "string" ||
+      typeof password !== "string"
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Email or password is missing",
       });
-    } else {
-      return res
-        .status(404)
-        .json({ success: false, message: "User Does not exist" });
     }
+
+    // Find user
+    const user = await User.findOne({
+      where: { email: email.trim() },
+    });
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User does not exist",
+      });
+    }
+
+    // Compare password
+    const isPasswordValid = await bcrypt.compare(
+      password,
+      user.hash
+    );
+
+    if (!isPasswordValid) {
+      return res.status(401).json({
+        success: false,
+        message: "Password is incorrect",
+      });
+    }
+
+    // Generate JWT
+    const token = generateAccessToken(
+      user.id,
+      user.fullname,
+      user.email
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: "User logged in successfully",
+      token: token,
+      user_role: user.role,
+    });
+
   } catch (err) {
-    res.status(500).json({ message: err, success: false });
+    console.error("LOGIN ERROR:", err);
+
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error",
+    });
   }
 };
+
