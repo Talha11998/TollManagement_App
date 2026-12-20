@@ -51,7 +51,7 @@ exports.renew = async (req, res) => {
   }
 };
 
-exports.getPaymentStatus = async (req, res) => {
+exports.getpaymentStatus = async (req, res) => {
   try {
     const orderId = req.params.orderId;
     const orderStatus = await getPaymentStatus(orderId);

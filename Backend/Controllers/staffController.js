@@ -55,23 +55,6 @@ const collectTollFee = async (req, res) => {
   }
 };
 
-const getPaymentStatus = async (req, res) => {
-  try {
-    const orderStatus = await getPaymentStatus(req.params.orderId);
-
-    // Update payment status in the database
-    const order = await TollFeePayment.findOne({
-      where: { orderId: req.params.orderId },
-    });
-    order.paymentStatus = orderStatus;
-    await order.save();
-    res.status(200).json({ sucess: true });
-  } catch (error) {
-    console.error("Error fetching payment status:", error.message);
-    res.status(500).json({ message: "Error fetching payment status" });
-  }
-};
 module.exports = {
-  collectTollFee,
-  getPaymentStatus,
+  collectTollFee
 };

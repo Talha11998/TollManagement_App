@@ -4,7 +4,7 @@ const userController = require("../Controllers/userController");
 const auth = require("../middleware/auth");
 
 router.post("/renewal",auth.authenticate, userController.renew);
-router.get("/payment-status/:orderId", auth.authenticate,userController.getPaymentStatus);
+router.get("/payment-status/:orderId", auth.authenticate,userController.getpaymentStatus);
 router.get(
   "/transaction",
   auth.authenticate,
