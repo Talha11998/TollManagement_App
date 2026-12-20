@@ -8,9 +8,8 @@ const path = require("path");
 const sequelize = require("./util/database");
 
 const authRoutes = require("./routes/authRoutes");
-const renewalRoute = require("./routes/userRoutes");
-const transactionRoute = require("./routes/transactionRoute");
-const stafflgnRoute = require("./routes/staffRoutes");
+const userRoutes = require("./routes/userRoutes");
+const staffRoutes = require("./routes/staffRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 
 // CORS - must be first
@@ -49,10 +48,9 @@ app.use(async (req, res, next) => {
 });
 
 // Routes
-app.use(renewalRoute);
+app.use(userRoutes);
 app.use(authRoutes);
-app.use(transactionRoute);
-app.use(stafflgnRoute);
+app.use(staffRoutes);
 app.use(adminRoutes);
 
 module.exports = app;
