@@ -32,7 +32,7 @@ exports.createOrder = async (
       },
 
       order_meta: {
-        return_url: `https://toll-management-app-lake.vercel.app/${orderId}`,
+        return_url: `https://toll-management-app-lake.vercel.app/payment-status/${orderId}`,
         payment_methods: "cc, upi, nb",
       },
 
