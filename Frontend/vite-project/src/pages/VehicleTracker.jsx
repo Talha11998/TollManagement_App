@@ -46,7 +46,7 @@ function VehicleTracker() {
   useEffect(() => {
     if (!isLoaded) return;
 
-    const socket = new WebSocket("ws://localhost:8080");
+    const socket = new WebSocket(import.meta.env.VITE_WS_URL);
 
     socket.onopen = () => {
       console.log("WebSocket connected");
