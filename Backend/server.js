@@ -1,28 +1,7 @@
-const WebSocket = require("ws");
-const wss = new WebSocket.Server({ port: 8080 });
+const app = require("./app");
 
-console.log("WebSocket running on ws://localhost:8080");
+const PORT = process.env.PORT || 3000;
 
-let lat = 17.3850;
-let lng = 78.4867;
-
-wss.on("connection", (ws) => {
-  console.log("Client connected");
-
-  ws.on("close", () => {
-    console.log("Client disconnected");
-  });
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });
-
-setInterval(() => {
-  lat -= 0.01;
-  lng -= 0.01;
-
-  const data = JSON.stringify({ lat, lng });
-
-  wss.clients.forEach((client) => {
-    if (client.readyState === WebSocket.OPEN) {
-      client.send(data);
-    }
-  });
-}, 2000);
